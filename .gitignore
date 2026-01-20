@@ -1,0 +1,40 @@
+# Data files (too large for GitHub)
+data/naip/*.tif
+data/labels/*.geojson
+data/chips/images/*.npy
+data/chips/masks/*.npy
+
+# Model weights (too large)
+models/*.pth
+
+# Output files
+output/*.npy
+output/*.geojson
+
+# Temp files
+links.csv
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
