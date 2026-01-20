@@ -1,6 +1,14 @@
 # 🏠 Roof-to-Region Intelligence
 
-A complete end-to-end deep learning pipeline for **building footprint segmentation** from aerial imagery (NAIP). Detects rooftops in satellite images, calculates building areas, and visualizes results on an interactive map.
+A complete end-to-end deep learning pipeline for **multi-class property feature detection** from aerial imagery (NAIP). Detects buildings, solar panels, and swimming pools in satellite images, then visualizes results on an interactive map.
+
+## 🎯 Features Detected
+
+| Class | Feature | Use Case | Color |
+|-------|---------|----------|-------|
+| 1 | 🏠 **Building Footprints** | Insurance, Real Estate | Orange |
+| 2 | ☀️ **Solar Panels** | Solar Lead Gen | Yellow |
+| 3 | 🏊 **Swimming Pools** | Insurance Risk | Blue |
 
 ---
 
@@ -12,39 +20,60 @@ roof_to_region/
 ├── data/
 │   ├── naip/                    # Aerial imagery (NAIP GeoTIFFs)
 │   │   ├── austin.tif           # Input NAIP image
-│   │   └── austin_mask.tif      # Rasterized building mask
-│   ├── labels/                  # Vector building footprints
-│   │   └── texas_buildings.geojson
-│   └── chips/                   # Training tiles (512x512)
-│       ├── images/              # Image chips (.npy)
-│       └── masks/               # Mask chips (.npy)
+│   │   ├── austin_mask.tif      # Single-class building mask
+│   │   └── austin_multiclass_mask.tif  # Multi-class mask
+│   ├── labels/                  # Vector footprints
+│   │   ├── texas_buildings.geojson
+│   │   └── {city}/              # City-specific labels
+│   │       ├── buildings.geojson
+│   │       ├── pools.geojson
+│   │       └── solar_panels.geojson
+│   ├── chips/                   # Single-class training tiles
+│   └── chips_multiclass/        # Multi-class training tiles
 │
 ├── etl/                         # Data pipeline scripts
-│   ├── rasterize_buildings.py   # Convert GeoJSON → raster mask
-│   └── chip_images.py           # Tile images into training chips
+│   ├── rasterize_buildings.py   # Single-class mask
+│   ├── rasterize_multiclass.py  # Multi-class mask (buildings, solar, pools)
+│   ├── chip_images.py           # Single-class chips
+│   └── chip_multiclass.py       # Multi-class chips
 │
 ├── training/                    # Model training
-│   ├── dataset.py               # PyTorch Dataset class
-│   └── train_unet.py            # U-Net training script
+│   ├── dataset.py               # Dataset classes (single & multi-class)
+│   ├── train_unet.py            # Single-class training
+│   └── train_multiclass.py      # Multi-class training
 │
 ├── inference/                   # Prediction pipeline
-│   ├── predict.py               # Run model on new imagery
-│   └── vectorize.py             # Convert predictions → GeoJSON
+│   ├── predict.py               # Single-class inference
+│   ├── predict_multiclass.py    # Multi-class inference
+│   ├── vectorize.py             # Single-class vectorization
+│   └── vectorize_multiclass.py  # Multi-class vectorization
 │
 ├── app/                         # Web application
-│   └── app.py                   # Streamlit dashboard
+│   └── app.py                   # Streamlit dashboard (multi-class)
 │
 ├── scripts/                     # Utility scripts
-│   ├── download_sample_naip.py  # Download NAIP from Planetary Computer
-│   └── download_buildings.py    # Download building footprints from OSM
+│   ├── download_city_naip.py    # Download NAIP for any US city
+│   ├── download_city_buildings.py  # Download buildings from OSM
+│   ├── download_pools_osm.py    # Download swimming pools from OSM
+│   └── download_solar_osm.py    # Download solar panels from OSM
+│
+├── notebooks/                   # Colab notebooks
+│   ├── finetune_colab.py        # Single-class Colab training
+│   └── train_multiclass_colab.py # Multi-class Colab training
 │
 ├── models/                      # Saved model weights
-│   └── unet_buildings.pth       # Trained U-Net model
+│   ├── unet_buildings.pth       # Single-class model
+│   └── unet_multiclass.pth      # Multi-class model
 │
 ├── output/                      # Inference outputs
-│   ├── pred_mask.npy            # Predicted mask
-│   └── buildings.geojson        # Vectorized building polygons
+│   ├── pred_mask.npy            # Single-class prediction
+│   ├── pred_multiclass.npy      # Multi-class prediction
+│   ├── buildings.geojson        # Building polygons
+│   ├── solar_panels.geojson     # Solar panel polygons
+│   ├── swimming_pools.geojson   # Pool polygons
+│   └── features_multiclass.geojson  # Combined features
 │
+├── verify_project.py            # Project verification script
 ├── requirements.txt             # Python dependencies
 └── README.md                    # This file
 ```

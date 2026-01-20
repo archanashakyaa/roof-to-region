@@ -8,7 +8,7 @@ from shapely.geometry import shape
 
 os.makedirs("output", exist_ok=True)
 
-with rasterio.open("data/naip/seattle.tif") as src:
+with rasterio.open("data/naip/austin.tif") as src:
     transform = src.transform
     crs = src.crs
 
